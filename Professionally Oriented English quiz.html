@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professionally Oriented English quiz</title>
+<meta name="claude:search" content="A 150-question practice quiz for a master's course on professionally oriented English for English language teachers. Work through multiple-choice, true/false and matching-definition questions one at a time, see right away whether each answer is correct, and review the ones you missed. Clean exam-sheet look that works on a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm exam-sheet column, big tap targets, answer state shown by colour and by mark. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#15203A; --muted:#566178; --line:#D5DBE7; --soft:#E8ECF6;
+  --accent:#2B4BD4; --on-accent:#FFFFFF;
+  --good:#17713F; --good-bg:#E2F3E9; --bad:#AE2A21; --bad-bg:#FBE4E1;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1424; --surface:#172034; --ink:#E7EBF5; --muted:#9CA8C2; --line:#2B3856; --soft:#22304D;
+    --accent:#8AA4FF; --on-accent:#0E1424;
+    --good:#62D69C; --good-bg:#12301F; --bad:#FF9188; --bad-bg:#3B1B1B;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1424; --surface:#172034; --ink:#E7EBF5; --muted:#9CA8C2; --line:#2B3856; --soft:#22304D;
+  --accent:#8AA4FF; --on-accent:#0E1424;
+  --good:#62D69C; --good-bg:#12301F; --bad:#FF9188; --bad-bg:#3B1B1B;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+.eyebrow{font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible,.part:focus-visible,.opt:focus-visible,.tile:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[disabled]{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="home" aria-labelledby="home-title">
+<style>
+#home h1{font-size:26px;margin:8px 0 12px}
+#home .lead{margin:0 0 20px;color:var(--muted)}
+.parts{display:grid;gap:10px;margin:0 0 16px}
+.part{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;min-height:64px}
+.part:hover{border-color:var(--accent)}
+.part .tag{grid-row:span 2;font-family:var(--font-mono);font-weight:600;font-size:15px;width:44px;height:44px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--accent)}
+.part .t{font-weight:600}
+.part .r{font-size:14px;color:var(--muted)}
+.part.all{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.part.all .tag{background:rgba(255,255,255,.18);color:var(--on-accent)}
+.part.all .r{color:var(--on-accent);opacity:.85}
+.row{display:flex;align-items:center;gap:10px;margin:18px 0}
+.row input{width:22px;height:22px;accent-color:var(--accent)}
+.note{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+#resume{margin:0 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+#resume p{margin:0;font-size:15px}
+</style>
+<div class="eyebrow">Practice quiz</div>
+<h1 id="home-title">Professionally Oriented English for English Language Teachers (Master's)</h1>
+<p class="lead">All 150 questions from your course form. Wording and answer options are taken word for word from the document.</p>
+<div id="resume" hidden>
+  <p id="resume-text"></p>
+  <button class="btn primary" id="resume-btn" type="button">Resume</button>
+</div>
+<div class="parts">
+  <button class="part all" type="button" data-from="1" data-to="150" data-label="All 150 questions"><span class="tag">150</span><span class="t">All questions</span><span class="r">Parts 1 to 3, Q1 to Q150</span></button>
+  <button class="part" type="button" data-from="1" data-to="75" data-label="Part 1"><span class="tag">P1</span><span class="t">Multiple choice</span><span class="r">Q1 to Q75, choose A, B, C or D</span></button>
+  <button class="part" type="button" data-from="76" data-to="120" data-label="Part 2"><span class="tag">P2</span><span class="t">True or false</span><span class="r">Q76 to Q120</span></button>
+  <button class="part" type="button" data-from="121" data-to="150" data-label="Part 3"><span class="tag">P3</span><span class="t">Matching definitions</span><span class="r">Q121 to Q150, six sets of five terms</span></button>
+</div>
+<label class="row" for="shuffle"><input type="checkbox" id="shuffle"><span>Shuffle question order <span class="muted">(answers stay as written)</span></span></label>
+<p class="note">Answer key: your results page marks the correct answer only for Question 66. For the other 149 questions the key is the option you ticked, which the form scored as correct. Each question counts one point here.</p>
+</section>
+
+<section id="quiz" hidden aria-label="Quiz">
+<style>
+.top{position:sticky;top:0;z-index:5;margin:-20px -16px 16px;padding:12px 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.count{font-family:var(--font-mono);font-weight:600;font-size:14px}
+.pills{display:flex;gap:8px;font-family:var(--font-mono);font-size:13px;font-weight:600}
+.pill{padding:2px 10px;border-radius:999px;background:var(--soft)}
+.pill.g{color:var(--good)} .pill.b{color:var(--bad)}
+.track{height:6px;border-radius:999px;background:var(--soft);margin-top:10px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.ctx{display:inline-block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.instr{font-size:14px;color:var(--muted);margin:0 0 14px}
+.qhead{display:flex;gap:10px;align-items:baseline;margin:0 0 16px}
+.qn{font-family:var(--font-mono);font-weight:600;font-size:18px;color:var(--accent);flex:none}
+.stem{font-size:19px;line-height:1.45;font-weight:500;margin:0;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.badge{flex:none;min-width:34px;height:30px;padding:0 6px;border-radius:8px;display:grid;place-items:center;font-family:var(--font-mono);font-weight:600;font-size:14px;background:var(--soft);color:var(--muted)}
+.opt.tfopt{justify-content:center;align-items:center;font-weight:600;font-size:17px}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.good .badge{background:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .badge{background:var(--bad);color:var(--surface)}
+.mark{margin-left:auto;font-weight:700;flex:none}
+.opt.good .mark{color:var(--good)} .opt.bad .mark{color:var(--bad)}
+.fb{min-height:28px;margin:14px 0 0;font-weight:600}
+.fb.g{color:var(--good)} .fb.b{color:var(--bad)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px}
+.nav .btn{padding:0 16px}
+@media (max-width:380px){.nav .btn{padding:0 10px}}
+</style>
+  <div class="top">
+    <div class="top-row">
+      <span class="count" id="qcount"></span>
+      <span class="pills"><span class="pill g" id="pg"></span><span class="pill b" id="pb"></span></span>
+    </div>
+    <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="ctx" id="qctx"></div>
+  <p class="instr" id="qinstr"></p>
+  <div class="qhead"><span class="qn" id="qnum"></span><h2 class="stem" id="qstem"></h2></div>
+  <div class="opts" id="opts" role="group" aria-label="Answer options"></div>
+  <p class="fb" id="fb" role="status" aria-live="polite"></p>
+  <div class="nav"><div class="nav-in">
+    <button class="btn" id="prev" type="button" aria-label="Previous question">&larr;</button>
+    <button class="btn" id="open-sheet" type="button">Questions</button>
+    <button class="btn primary" id="next" type="button">Next</button>
+  </div></div>
+</section>
+
+<section id="results" hidden aria-labelledby="res-title">
+<style>
+#results h2{font-size:24px;margin:6px 0 4px}
+.big{font-family:var(--font-mono);font-weight:600;font-size:44px;line-height:1.1;margin:10px 0 2px}
+.bars{display:grid;gap:12px;margin:20px 0}
+.bar-row{display:grid;gap:4px}
+.bar-top{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--good);border-radius:999px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.missed{display:grid;gap:8px}
+.missed details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.missed summary{cursor:pointer;font-weight:500;overflow-wrap:anywhere}
+.missed summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.missed .ans{margin:10px 0 2px;font-size:15px;overflow-wrap:anywhere}
+.missed .ans b{display:inline-block;min-width:92px;color:var(--muted);font-weight:600}
+.missed .yes{color:var(--good)} .missed .no{color:var(--bad)}
+</style>
+  <div class="eyebrow" id="res-label">Results</div>
+  <h2 id="res-title">Quiz finished</h2>
+  <div class="big" id="res-score"></div>
+  <div class="muted" id="res-sub"></div>
+  <div class="bars" id="res-bars"></div>
+  <div class="actions">
+    <button class="btn primary" id="review" type="button">Review missed</button>
+    <button class="btn" id="again" type="button">Try again</button>
+    <button class="btn" id="menu" type="button">Back to menu</button>
+  </div>
+  <h3 id="missed-title" style="font-size:18px;margin-bottom:10px">Missed questions</h3>
+  <div class="missed" id="missed"></div>
+</section>
+
+</main>
+
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-label="Jump to a question">
+<style>
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(10,15,30,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{width:100%;max-width:720px;max-height:78%;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet-head h3{font-size:18px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.tile{height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--font-mono);font-weight:600;font-size:14px;cursor:pointer}
+.tile.g{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.tile.b{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.tile.cur{outline:3px solid var(--accent);outline-offset:1px}
+.sheet-foot{margin-top:14px;display:flex;gap:10px}
+</style>
+  <div class="sheet-in">
+    <div class="sheet-head"><h3>Jump to a question</h3><button class="btn" id="close-sheet" type="button">Close</button></div>
+    <p class="legend"><span><i style="background:var(--good-bg);border:1.5px solid var(--good)"></i>Correct</span><span><i style="background:var(--bad-bg);border:1.5px solid var(--bad)"></i>Wrong</span><span><i style="background:var(--surface);border:1.5px solid var(--line)"></i>Not answered</span></p>
+    <div class="grid" id="grid"></div>
+    <div class="sheet-foot"><button class="btn primary" id="finish-early" type="button">See results</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DATA = {"questions":[{"n":1,"k":"mc","s":"Which phrase is the best example of a \"signposting marker\" used to end a group activity and start class feedback?","o":[["A)","\"Moving on, let’s look at page 40.\""],["B)","\"Right, let's stop there and see what you came up with.\""],["C)","\"First of all, we are going to listen to an audio track.\""],["D)","\"Who can tell me the meaning of this word?\""]],"a":"B)"},{"n":2,"k":"mc","s":"When giving instructions for a complex speaking activity to intermediate students, which practice is least effective?","o":[["A)","Explaining every single rule at once in a long, uninterrupted monologue."],["B)","Demonstrating the activity visually with a volunteer student."],["C)","Breaking down instructions into sequential, step-by-step pieces."],["D)","Checking that students understand what to do before they start."]],"a":"A)"},{"n":3,"k":"mc","s":"Which of the following is an effective Instruction Checking Question (ICQ)?","o":[["A)","\"Do you understand what to do?\""],["B)","\"Is everything clear to everyone?\""],["C)","\"Are you writing individual sentences, or talking with a partner?\""],["D)","\"Are there any questions before we begin?\""]],"a":"C)"},{"n":4,"k":"mc","s":"Why do experienced language teachers avoid asking \"Do you understand?\" after giving instructions?","o":[["A)","It takes up too much time in a fast-paced lesson."],["B)","It is grammatically incorrect in professional English teaching."],["C)","Students often nod or say \"yes\" to save face, even if they are confused."],["D)","It forces students to speak too much target language too early."]],"a":"C)"},{"n":5,"k":"mc","s":"You have handed out a worksheet with three separate exercises. When is the best time to give instructions for Exercise 2?","o":[["A)","At the very beginning of class before anyone looks at Exercise 1."],["B)","Only after the students have fully completed and checked Exercise 1."],["C)","When you notice that some students look bored."],["D)","At the end of the lesson as a quick homework reminder."]],"a":"B)"},{"n":6,"k":"mc","s":"Which of the following is the best example of \"targeted praise\"?","o":[["A)","\"Good job, everyone!\""],["B)","\"Excellent work on using the correct past tense verbs in your paragraphs, Sarah.\""],["C)","\"Yes, correct.\""],["D)","\"Wow, you are all so smart today!\""]],"a":"B)"},{"n":7,"k":"mc","s":"When addressing a student who is quietly using their phone off-task, what is the most professional linguistic choice?","o":[["A)","Call them out loudly in front of the whole class to embarrass them."],["B)","Walk near their desk and say quietly: \"Hi Alex, please put the phone away. We are on step 2.\""],["C)","Confiscate the phone immediately without saying a word."],["D)","Stop the entire lesson and stare at the student in silence."]],"a":"B)"},{"n":8,"k":"mc","s":"Instead of using negative framing like \"Don't speak in your native language,\" how can a teacher frame the rule positively?","o":[["A)","\"Please speak only English during this discussion.\""],["B)","\"I will deduct points if you do not use English.\""],["C)","\"Why are you refusing to practice your English?\""],["D)","\"Stop using your native language right now.\""]],"a":"A)"},{"n":9,"k":"mc","s":"During a group task, one group finishes 5 minutes early and begins distracting others. What is the best management response?","o":[["A)","Tell them to sit quietly and do nothing until everyone else finishes."],["B)","Send them out of the classroom for being too fast."],["C)","Provide them with a pre-prepared extension task (e.g., \"Now add two adjectives to each sentence.\")."],["D)","Give them the answers to the next three worksheets immediately."]],"a":"C)"},{"n":10,"k":"mc","s":"Which phrase demonstrates a polite, yet firm linguistic boundary when a student interrupts a classmate?","o":[["A)","\"Be quiet, it is not your turn to speak.\""],["B)","\"Thank you, David, but let's listen to Maria finish her thought first, and then I’ll call on you.\""],["C)","\"Why do you always interrupt everyone?\""],["D)","\"Maria, please stop talking so David can speak.\""]],"a":"B)"},{"n":11,"k":"mc","s":"What does a teacher do when they are eliciting language in the classroom?","o":[["A)","They read a grammar rule directly from the textbook for students to memorize."],["B)","They use questions and prompts to draw information and vocabulary out of the students."],["C)","They give a long lecture on the historical origins of an English word."],["D)","They hand out an answer key before the students start the activity."]],"a":"B)"},{"n":12,"k":"mc","s":"Which of the following is the main reason why teachers use Concept Checking Questions (CCQs)?","o":[["A)","To see if the students can spell a word correctly."],["B)","To check if the students can hear the teacher’s pronunciation clearly."],["C)","To verify that students truly understand the underlying meaning of a word or grammar point."],["D)","To find out if the students enjoyed the classroom activity."]],"a":"C)"},{"n":13,"k":"mc","s":"A teacher wants to check if students understand the sentence: \"He managed to catch the train.\" Which set of CCQs is most effective?","o":[["A)","\"Is this sentence in the past tense? Is it about a train?\""],["B)","\"Was it easy to catch the train? (No). Did he catch the train? (Yes).\""],["C)","\"Do you know what 'managed' means? Is it a difficult word?\""],["D)","\"Can you repeat this sentence after me out loud?\""]],"a":"B)"},{"n":14,"k":"mc","s":"Why is the question \"What does 'procrastinate' mean?\" considered a poor concept check question?","o":[["A)","It requires the student to produce a complex definition, which is harder than understanding the concept itself."],["B)","It is too short and fast for intermediate students to hear."],["C)","It focuses on pronunciation rather than the definition of the word."],["D)","It can only be answered with a simple \"yes\" or \"no\"."]],"a":"A)"},{"n":15,"k":"mc","s":"What is a common trap teachers fall into when they try to elicit information from a quiet class?","o":[["A)","They ask a question and do not wait long enough (\"wait time\") before answering it themselves."],["B)","They use too many visual aids and flashcards."],["C)","They give the students too much time to think about their answers."],["D)","They praise the students too much when a correct answer is given."]],"a":"A)"},{"n":16,"k":"mc","s":"When introducing a new vocabulary word, what three essential pillars must a teacher address?","o":[["A)","Length, origin, and spelling history."],["B)","Form, Meaning, and Pronunciation (FMP)."],["C)","Translation, dictation, and memorization."],["D)","Syllables, suffix, and prefix rules."]],"a":"B)"},{"n":17,"k":"mc","s":"Which of the following is the best example of an inductive grammar teaching method?","o":[["A)","Writing the formula Subject + have/has + Past Participle on the board first."],["B)","Handing out a list of 50 irregular verbs to memorize for homework."],["C)","Giving students a short story containing examples of the target grammar and guiding them to discover the rule themselves."],["D)","Reading a long definition of a grammar term out of a textbook."]],"a":"C)"},{"n":18,"k":"mc","s":"When teaching the Pronunciation of a new word, which technique best helps intermediate learners notice rhythm?","o":[["A)","Having students write the word five times in their notebooks."],["B)","Spelling the word out loud letter by letter."],["C)","Model-drilling the word naturally and marking the word stress on the board (e.g., pho-TO-gra-pher)."],["D)","Asking students to define the word using an English dictionary."]],"a":"C)"},{"n":19,"k":"mc","s":"Why is it highly effective to present grammar through a contextual story or situation?","o":[["A)","It eliminates the need for any practice exercises later in the lesson."],["B)","It helps students understand why and when a specific grammar structure is used in real life."],["C)","It keeps the classroom completely quiet so the teacher can grade papers."],["D)","It forces students to translate every word into their native language."]],"a":"B)"},{"n":20,"k":"mc","s":"What does the term \"Form\" refer to when analyzing a grammar structure like the passive voice?","o":[["A)","The emotional feeling the sentence gives to the reader."],["B)","The exact linguistic recipe or structural parts used to build the sentence."],["C)","The chronological time period when the action occurred."],["D)","The social relationship between the speaker and the listener."]],"a":"B)"},{"n":21,"k":"mc","s":"What is the primary pedagogical goal of a \"Fluency-focused\" speaking activity?","o":[["A)","Ensuring students do not make a single grammar mistake while speaking."],["B)","Encouraging students to express ideas smoothly and communicate meaning without worrying about minor errors."],["C)","Forcing students to memorize a dialogue word-for-word from the textbook."],["D)","Keeping the classroom quiet so students can draft written scripts."]],"a":"B)"},{"n":22,"k":"mc","s":"If a teacher wants to maximize Student Talking Time (STT) during a speaking lesson, which interaction pattern is best?","o":[["A)","Teacher-fronted lecturing where the teacher reads a text aloud."],["B)","Pair Work (S-S) or Small Group Work where multiple students speak simultaneously."],["C)","Asking individual students to stand up one by one and answer the teacher directly."],["D)","Choral drilling where the entire class repeats single words in unison."]],"a":"B)"},{"n":23,"k":"mc","s":"Which of the following best describes Delayed Error Correction (DEC)?","o":[["A)","Correcting spelling mistakes on an essay two weeks after submission."],["B)","Silently noting language errors during a speaking activity and addressing them anonymously with the whole class at the end."],["C)","Shouting out the correct answer the exact second a student mispronounces a word."],["D)","Ignoring all errors completely and never addressing them."]],"a":"B)"},{"n":24,"k":"mc","s":"A student says: \"She go to the market yesterday.\" If the teacher uses Recasting, what does the teacher say?","o":[["A)","\"No, 'go' is incorrect. What is the past tense of go?\""],["B)","\"Ah, she went to the market yesterday? What did she buy?\""],["C)","\"Write down 'went' five times in your notebook right now.\""],["D)","\"Don't forget your irregular verbs, please.\""]],"a":"B)"},{"n":25,"k":"mc","s":"Why are \"Information Gap\" activities highly recommended for speaking lessons?","o":[["A)","They force students to work completely in silence."],["B)","They create a genuine communicative need for students to talk and listen to each other to solve a problem."],["C)","They guarantee that students learn advanced academic writing structures."],["D)","They reduce lesson preparation time for the teacher."]],"a":"B)"},{"n":26,"k":"mc","s":"What does a student do when they are skimming a text?","o":[["A)","They read slowly to translate every word into their native language."],["B)","They read quickly to understand the main idea or general gist of the passage."],["C)","They look specifically for a single number, date, or name."],["D)","They analyze the deep grammatical structure of every sentence."]],"a":"B)"},{"n":27,"k":"mc","s":"If a student looks through a train timetable specifically to find what time a train leaves, which sub-skill are they using?","o":[["A)","Skimming"],["B)","Intensive reading"],["C)","Scanning"],["D)","Extensive listening"]],"a":"C)"},{"n":28,"k":"mc","s":"What is the primary purpose of a Pre-Listening or Pre-Reading stage?","o":[["A)","To test students under strict exam conditions."],["B)","To activate background knowledge (schema), introduce key vocabulary, and set a purpose for the task."],["C)","To allow the teacher to read the entire text out loud for 20 minutes."],["D)","To have students write a long essay before seeing the text."]],"a":"B)"},{"n":29,"k":"mc","s":"Which of the following describes a \"Bottom-up\" processing strategy in listening?","o":[["A)","Using background cultural knowledge to guess what a speaker means."],["B)","Looking at the title of a podcast to predict the topic."],["C)","Decoding individual sounds, syllables, word boundaries, and grammar markers to build meaning."],["D)","Summarizing the main moral of a story after listening once."]],"a":"C)"},{"n":30,"k":"mc","s":"What is the main goal of a Post-Reading or Post-Listening stage?","o":[["A)","To practice reading the text backward to test spelling."],["B)","To connect the themes of the text to a productive skill, such as a speaking discussion or writing task."],["C)","To translate the entire passage word-for-word into the native language."],["D)","To sit in silence until the lesson ends."]],"a":"B)"},{"n":31,"k":"mc","s":"What does a teacher do when scaffolding a writing task for intermediate learners?","o":[["A)","Assigns a 500-word essay topic and grades it at the end of the hour."],["B)","Breaks the task into manageable stages and provides supports like writing frames, models, or mind maps."],["C)","Writes the entire essay on the board for students to copy."],["D)","Tells students to use an online translation app from start to finish."]],"a":"B)"},{"n":32,"k":"mc","s":"Which of the following describes a \"Process Writing\" approach?","o":[["A)","Focusing purely on the final essay draft and grading it strictly for spelling."],["B)","Guiding students through distinct stages: brainstorming, outlining, drafting, peer-editing, and revising."],["C)","Requiring students to finish an article in 10 minutes without any planning."],["D)","Mimicking a native-speaker model text perfectly on the first try."]],"a":"B)"},{"n":33,"k":"mc","s":"What is a major benefit of using a \"Correction Code\" (e.g., Gr for grammar, Sp for spelling) on student writing?","o":[["A)","It allows the teacher to grade papers without reading the sentences."],["B)","It encourages students to think critically and self-correct their own linguistic errors."],["C)","It ensures the student receives a lower grade for every mistake."],["D)","It replaces the need for evaluation rubrics."]],"a":"B)"},{"n":34,"k":"mc","s":"If a teacher writes the correction code \"T\" next to the sentence \"I live here since 2018,\" what error are they pointing out?","o":[["A)","Typography"],["B)","Verb Tense"],["C)","Tone / Register"],["D)","Transition"]],"a":"B)"},{"n":35,"k":"mc","s":"What is a common trap teachers fall into when grading written work?","o":[["A)","Over-correcting every minor mistake with red ink, which overwhelms and discourages the learner."],["B)","Giving too many positive words of encouragement."],["C)","Focusing on paragraph organization."],["D)","Allowing students to choose their own essay topics."]],"a":"A)"},{"n":36,"k":"mc","s":"What is the primary pedagogical purpose of a lesson Warm-up or Icebreaker?","o":[["A)","To grade homework from the previous week."],["B)","To capture students' attention, raise energy, and activate relevant background knowledge (schema)."],["C)","To allow the teacher to write lecture notes on the board in silence."],["D)","To test students on advanced grammar rules under exam conditions."]],"a":"B)"},{"n":37,"k":"mc","s":"What do the three letters stand for in the classic PPP lesson model?","o":[["A)","Practice, Participation, Portfolio"],["B)","Preparation, Pacing, Performance"],["C)","Presentation, Practice, Production"],["D)","Pronunciation, Punctuation, Paragraphs"]],"a":"C)"},{"n":38,"k":"mc","s":"Which activity belongs strictly in the Controlled Practice stage of a grammar lesson?","o":[["A)","A free-flowing classroom roleplay simulating a job interview."],["B)","A fill-in-the-blank (gap-fill) worksheet targeting only the specific grammar rule just taught."],["C)","Writing an imaginative story without any structural constraints."],["D)","Playing an unrelated icebreaker game."]],"a":"B)"},{"n":39,"k":"mc","s":"What is a major characteristic of the Production stage in a PPP lesson?","o":[["A)","The teacher corrects every spoken error the exact second it occurs."],["B)","Students copy sentences verbatim from the whiteboard."],["C)","Students use the target language freely and fluently to express their own real-world ideas."],["D)","The activity offers students only one possible correct answer."]],"a":"C)"},{"n":40,"k":"mc","s":"What is a common trap teachers fall into when designing a classroom Warm-up?","o":[["A)","Keeping it directly relevant to the lesson topic."],["B)","Letting the warm-up run for 25 minutes of a 50-minute class, leaving no time for core lesson goals."],["C)","Encouraging all students to speak in English."],["D)","Using a visual aid to explain the game."]],"a":"B)"},{"n":41,"k":"mc","s":"What does the term \"Authentic Materials\" refer to in an ELT classroom?","o":[["A)","Worksheets printed directly from official teacher training textbooks."],["B)","Real-world texts, audios, or videos created for native speakers, not for language learners (e.g., news articles, menus)."],["C)","Grammar exercises verified by a dictionary publisher."],["D)","Answer keys in the back of a teacher's manual."]],"a":"B)"},{"n":42,"k":"mc","s":"A teacher finds a great authentic podcast, but the vocabulary is slightly advanced. Instead of changing the audio, the teacher creates a simpler listening task. What principle is this?","o":[["A)","Simplifying the text itself"],["B)","Changing the task, not the text"],["C)","Rejecting authentic materials"],["D)","Omission"]],"a":"B)"},{"n":43,"k":"mc","s":"A textbook asks students to silently circle the correct verb in 10 sentences. The teacher turns it into a mingling game where students ask classmates those questions out loud. What adaptation technique is this?","o":[["A)","Omission"],["B)","Modification of interaction pattern (turning silent work into speaking)"],["C)","Abbreviation"],["D)","Dictation"]],"a":"B)"},{"n":44,"k":"mc","s":"Why might a teacher choose to omit (leave out) a specific section of a textbook unit?","o":[["A)","Because the teacher does not know the answers."],["B)","Because the section is culturally inappropriate, irrelevant to students' needs, or lacks pedagogical value."],["C)","To ensure students have no homework."],["D)","Because the page has too many colorful pictures."]],"a":"B)"},{"n":45,"k":"mc","s":"A textbook features a reading passage about a city in London. The teacher replaces it with a similar text about a famous site in Aktau to make it familiar to students. What adaptation strategy is this?","o":[["A)","Dictation"],["B)","Localization (Contextualization)"],["C)","Summarization"],["D)","Expansion"]],"a":"B)"},{"n":46,"k":"mc","s":"What is the primary reason for using Visual Aids (pictures, diagrams, real objects) when introducing vocabulary?","o":[["A)","To make the classroom look colorful."],["B)","To provide concrete context, lower cognitive load, and make abstract meanings clear without translation."],["C)","To give the teacher time to step out of the room."],["D)","To replace the need for pronunciation practice."]],"a":"B)"},{"n":47,"k":"mc","s":"When designing a presentation slide for a grammar rule, which practice should a teacher follow?","o":[["A)","Write down every word from the teacher's manual onto the slide."],["B)","Keep text minimal, show clear examples, and use bold or color-coding to highlight structural changes."],["C)","Use five different flashing animations per slide."],["D)","Avoid using any example sentences."]],"a":"B)"},{"n":48,"k":"mc","s":"Which digital tool is best suited for collecting quick, anonymous brainstormed ideas from the whole class onto a shared virtual wall?","o":[["A)","Padlet"],["B)","An offline voice recorder"],["C)","A standard spreadsheet"],["D)","A spell-checker"]],"a":"A)"},{"n":49,"k":"mc","s":"When evaluating whether a digital app is worth using in an ELT lesson, what is the most important question to ask?","o":[["A)","\"Is this the newest, most expensive software available?\""],["B)","\"Does this tool directly support and enhance my pedagogical lesson objectives?\""],["C)","\"Will this technology stop students from speaking to each other?\""],["D)","\"Can this app write my syllabus for me?\""]],"a":"B)"},{"n":50,"k":"mc","s":"What is a major advantage of using real objects (Realia) like menus or train tickets in class?","o":[["A)","They are easier to grade than paper worksheets."],["B)","They provide a tactile, multisensory, and authentic connection to real-world English."],["C)","They guarantee students learn academic essay writing."],["D)","They reduce Student Talking Time (STT)."]],"a":"B)"},{"n":51,"k":"mc","s":"What distinguishes a Task-Based Learning (TBL) lesson from a traditional grammar lesson?","o":[["A)","The class is spent silently reading an academic article."],["B)","The lesson centers around completing a meaningful, real-world objective (e.g., planning a trip) rather than practicing a single grammar formula."],["C)","Students are graded on how fast they recite irregular verbs."],["D)","The teacher lectures for 90% of the class."]],"a":"B)"},{"n":52,"k":"mc","s":"What are the three core structural stages of a classic TBL framework?","o":[["A)","Introduction, Dictation, Final Exam"],["B)","Pre-task, Task cycle (Task, Planning, Report), and Language Focus"],["C)","Brainstorming, Individual Writing, Peer Grading"],["D)","Controlled Drilling, Matching, Free Dialogue"]],"a":"B)"},{"n":53,"k":"mc","s":"At what stage of a Task-Based Learning lesson does the teacher explicitly analyze grammar rules and run drills?","o":[["A)","At the very beginning of the Pre-task stage."],["B)","During the Language Focus stage, after the main task cycle is finished."],["C)","Right in the middle of a student's group discussion."],["D)","TBL lessons never include any grammar focus."]],"a":"B)"},{"n":54,"k":"mc","s":"When integrating Games into a language classroom, what is the primary rule for a professional educator?","o":[["A)","The game must serve a clear pedagogical purpose (e.g., reinforcing vocabulary), not just fill time."],["B)","The game should be as noisy and chaotic as possible."],["C)","The game should only be played if the textbook is finished."],["D)","The game must require students to sit in silence."]],"a":"A)"},{"n":55,"k":"mc","s":"What is a major benefit of using fluency games like Taboo or 20 Questions with B1/B2 learners?","o":[["A)","They force students to write long essays."],["B)","They build circumlocution skills (describing a word when you forget its exact name) and boost spontaneous fluency."],["C)","They let the teacher ignore the class."],["D)","They teach students to translate faster."]],"a":"B)"},{"n":56,"k":"mc","s":"What does the term \"Mixed-Ability Class\" mean?","o":[["A)","A class where half the students are children and half are adults."],["B)","A class where students have noticeably different levels of language proficiency, learning speeds, and backgrounds."],["C)","A class where every student is at the exact same B1 level."],["D)","A class graded only on physical attendance."]],"a":"B)"},{"n":57,"k":"mc","s":"What is the core idea behind \"Differentiation\" in a language lesson?","o":[["A)","Giving the exact same test to everyone and grading on a strict curve."],["B)","Modifying tasks, materials, or support structures to match the diverse learning needs and levels of individual students."],["C)","Separating stronger and weaker students into different rooms permanently."],["D)","Teaching only advanced grammar so struggling students must catch up."]],"a":"B)"},{"n":58,"k":"mc","s":"If a teacher differentiates a writing task \"by support\" (scaffolding), what might they give a struggling B1 student?","o":[["A)","A lower grade before they start."],["B)","A pre-prepared sentence starter frame or a vocabulary word bank."],["C)","Three extra pages of academic reading."],["D)","Half the regular time limit to finish."]],"a":"B)"},{"n":59,"k":"mc","s":"What is a \"Fast-Finisher Task\"?","o":[["A)","A punishment for students who arrive late."],["B)","A meaningful, pre-planned extension activity for stronger students who finish the core task early, keeping them engaged."],["C)","A way to skip the production stage of a lesson."],["D)","Extra time given to weaker students."]],"a":"B)"},{"n":60,"k":"mc","s":"A teacher says: \"For Exercise 3, you can choose to write a dialogue, draw a mind map, or record a 1-minute voice note.\" What type of differentiation is this?","o":[["A)","Differentiation by student choice of product / output mode"],["B)","Mechanical audio drilling"],["C)","Summative testing constraint"],["D)","Chronological pacing"]],"a":"A)"},{"n":61,"k":"mc","s":"What is the primary defining characteristic of an English for Specific Purposes (ESP) course?","o":[["A)","It teaches general conversational slang to children."],["B)","It is tailored strictly to the professional, academic, or vocational needs of a specific field (e.g., Medical or Aviation English)."],["C)","It avoids teaching any grammar structures."],["D)","It relies entirely on reading fiction novels."]],"a":"B)"},{"n":62,"k":"mc","s":"Before an ESP teacher designs a course for corporate bank employees, what vital diagnostic step must they perform?","o":[["A)","A Summative Correction Profile"],["B)","A Needs Analysis"],["C)","A Choral Pronunciation Drill"],["D)","A Phonetic Transcription Audit"]],"a":"B)"},{"n":63,"k":"mc","s":"How do Young Learners (ages 5–10) differ from Adult Learners regarding attention span?","o":[["A)","Young learners can listen to a 40-minute lecture without moving."],["B)","Adult learners have a much shorter attention span."],["C)","Young learners have shorter attention spans and require rapid, variety-filled activity changes every 10–15 minutes."],["D)","Both groups have identical attention spans."]],"a":"C)"},{"n":64,"k":"mc","s":"What does Total Physical Response (TPR) look like in a Young Learners classroom?","o":[["A)","The teacher says \"Stand up,\" and the children physically stand up immediately to show comprehension."],["B)","Students write sentences in a silent room."],["C)","Students take a multiple-choice grammar test on computers."],["D)","The teacher reads a story while students sit motionless."]],"a":"A)"},{"n":65,"k":"mc","s":"Why are Routines (e.g., a hello song, a clean-up chant) heavily used in Young Learners classrooms?","o":[["A)","They allow teachers to avoid planning lessons."],["B)","They provide psychological comfort, clear behavioral expectations, and smooth classroom management."],["C)","They ensure children memorize academic grammar rules."],["D)","They are used to assign competitive grades."]],"a":"B)"},{"n":66,"k":"mc","s":"What is the primary objective of a Formative Assessment?","o":[["A)","To assign a final, high-stakes letter grade at the end of a semester."],["B)","To check student understanding in real-time during a lesson so the teacher can adjust instruction immediately."],["C)","To rank students from highest to lowest on a bulletin board."],["D)","To decide who graduates from a university."]],"a":"B)"},{"n":67,"k":"mc","s":"Which of the following is an example of a Summative Assessment?","o":[["A)","A 2-minute \"exit ticket\" at the end of class."],["B)","Monitoring pronunciation during pair work."],["C)","A comprehensive, closed-book final exam at the end of a 15-week term."],["D)","A quick thumbs-up check during a presentation."]],"a":"C)"},{"n":68,"k":"mc","s":"When conducting a Parent-Teacher Conference, what technique helps deliver negative feedback diplomatically?","o":[["A)","Stating criticism bluntly without preamble."],["B)","Using the \"Sandwich Method\" (praising a strength, introducing the area for growth, closing with a positive goal)."],["C)","Comparing the child negatively to the top student by name."],["D)","Telling the parent the child's behavior is impossible to fix."]],"a":"B)"},{"n":69,"k":"mc","s":"What does it mean for an assessment task to have high \"Validity\"?","o":[["A)","The test can be printed quickly."],["B)","The test measures exactly what it claims to measure (e.g., a speaking test actually measures oral fluency, not typing speed)."],["C)","The test results change randomly every time."],["D)","The test contains hidden trap questions."]],"a":"B)"},{"n":70,"k":"mc","s":"What is a major advantage of using Rubrics for grading presentations?","o":[["A)","They guarantee every student gets the exact same grade."],["B)","They make grading transparent, reduce teacher bias, and give students clear breakdowns of strengths and weaknesses."],["C)","They allow teachers to grade without watching the presentation."],["D)","They only check spelling mistakes."]],"a":"B)"},{"n":71,"k":"mc","s":"What does Intercultural Communicative Competence (ICC) refer to?","o":[["A)","Translating idioms from five languages perfectly."],["B)","Communicating effectively and appropriately with people from different cultural backgrounds by combining language skills with cultural awareness."],["C)","Forcing students to abandon their native culture completely."],["D)","Tracking student nationalities in a database."]],"a":"B)"},{"n":72,"k":"mc","s":"What is the defining characteristic of a Reflective Teacher?","o":[["A)","Reading a lesson plan directly from a manual without looking up."],["B)","Systematically analyzing their own lessons after class to determine what worked, what failed, and how to improve."],["C)","Demanding that students copy the board in silence."],["D)","Never changing their teaching style throughout their career."]],"a":"B)"},{"n":73,"k":"mc","s":"What does the concept of \"Global Englishes\" imply for modern language teachers?","o":[["A)","English should only be taught with a strict British or American accent."],["B)","English is a global lingua franca used by non-native speakers worldwide, making mutual intelligibility more important than mimicking a native accent."],["C)","All countries must use the exact same textbook."],["D)","Grammar rules change every month based on software updates."]],"a":"B)"},{"n":74,"k":"mc","s":"Which of the following is a Reflective Teaching Tool?","o":[["A)","A closed-book final exam."],["B)","Keeping a teaching journal after each class to record timing issues, engagement levels, and ideas for improvement."],["C)","An administrative attendance sheet."],["D)","A standard spell-check app."]],"a":"B)"},{"n":75,"k":"mc","s":"When a teacher uses Peer Observation for professional development, what happens?","o":[["A)","The teacher watches students take an exam."],["B)","A fellow teacher sits in the back of the room to observe the lesson and provide constructive feedback on teaching techniques."],["C)","Students grade each other's presentations."],["D)","The administration tracks working hours."]],"a":"B)"},{"n":76,"k":"tf","s":"Asking \"Do you understand?\" is the most reliable way to check if B1 students understood complex activity instructions.","o":[["True","True"],["False","False"]],"a":"False"},{"n":77,"k":"tf","s":"Signposting language helps guide learners smoothly from one stage of a lesson to the next.","o":[["True","True"],["False","False"]],"a":"True"},{"n":78,"k":"tf","s":"Teachers should give instructions for all exercises on a multi-part worksheet at the very beginning of class so they don't have to interrupt students later.","o":[["True","True"],["False","False"]],"a":"False"},{"n":79,"k":"tf","s":"Targeted praise (e.g., \"Great job using the past continuous in that story\") is more pedagogically effective than generic praise (e.g., \"Good\").","o":[["True","True"],["False","False"]],"a":"True"},{"n":80,"k":"tf","s":"Positive framing tells students what actions they should take (e.g., \"Please speak English\"), rather than focusing on negative commands (\"Don't speak your native language\").","o":[["True","True"],["False","False"]],"a":"True"},{"n":81,"k":"tf","s":"The best way to handle a student quietly looking at their phone is to stop the entire class and reprimand them loudly in front of their peers.","o":[["True","True"],["False","False"]],"a":"False"},{"n":82,"k":"tf","s":"Eliciting involves drawing vocabulary, ideas, or rules out of the students using prompts rather than simply lecturing them.","o":[["True","True"],["False","False"]],"a":"True"},{"n":83,"k":"tf","s":"Concept Checking Questions (CCQs) should use grammar and vocabulary that is more advanced than the target word being checked.","o":[["True","True"],["False","False"]],"a":"False"},{"n":84,"k":"tf","s":"When eliciting from a quiet class, teachers should allow a few seconds of \"wait time\" rather than immediately answering their own questions.","o":[["True","True"],["False","False"]],"a":"True"},{"n":85,"k":"tf","s":"The three essential pillars of teaching new vocabulary (FMP) are Form, Meaning, and Pronunciation.","o":[["True","True"],["False","False"]],"a":"True"},{"n":86,"k":"tf","s":"In an inductive grammar approach, the teacher writes the grammatical formula on the board first and explains the rule before showing any examples.","o":[["True","True"],["False","False"]],"a":"False"},{"n":87,"k":"tf","s":"Marking word stress on the board (e.g., com-PU-ter) helps learners master natural English pronunciation.","o":[["True","True"],["False","False"]],"a":"True"},{"n":88,"k":"tf","s":"During a fluency-focused speaking activity, teachers should interrupt students immediately every time they make a minor grammar mistake.","o":[["True","True"],["False","False"]],"a":"False"},{"n":89,"k":"tf","s":"Pair work and small group work significantly increase Student Talking Time (STT) compared to teacher-fronted lecturing.","o":[["True","True"],["False","False"]],"a":"True"},{"n":90,"k":"tf","s":"Recasting occurs when a teacher repeats a student's incorrect sentence back to them naturally with the error fixed, without stopping the conversation.","o":[["True","True"],["False","False"]],"a":"True"},{"n":91,"k":"tf","s":"Scanning is reading a text rapidly to get the general main idea or global gist.","o":[["True","True"],["False","False"]],"a":"False"},{"n":92,"k":"tf","s":"Pre-reading and pre-listening activities help activate students' background knowledge (schema) before they engage with the main text.","o":[["True","True"],["False","False"]],"a":"True"},{"n":93,"k":"tf","s":"Bottom-up processing involves decoding individual sounds, letters, and words to build meaning step-by-step.","o":[["True","True"],["False","False"]],"a":"True"},{"n":94,"k":"tf","s":"Process writing focuses strictly on grading the final essay draft, ignoring brainstorming and outlining stages.","o":[["True","True"],["False","False"]],"a":"False"},{"n":95,"k":"tf","s":"Using a correction code (like Sp for spelling or Gr for grammar) encourages students to self-correct their own written mistakes.","o":[["True","True"],["False","False"]],"a":"True"},{"n":96,"k":"tf","s":"Covering a student's essay in red ink by correcting every single minor error is the best way to motivate B1 writers.","o":[["True","True"],["False","False"]],"a":"False"},{"n":97,"k":"tf","s":"In the PPP lesson model, the three stages stand for Presentation, Practice, and Production.","o":[["True","True"],["False","False"]],"a":"True"},{"n":98,"k":"tf","s":"A good lesson warm-up should take up roughly half of the total class time (e.g., 25 minutes of a 50-minute class).","o":[["True","True"],["False","False"]],"a":"False"},{"n":99,"k":"tf","s":"The Production stage of a PPP lesson allows students to use the target language freely and creatively to communicate their own ideas.","o":[["True","True"],["False","False"]],"a":"True"},{"n":100,"k":"tf","s":"Authentic materials are texts, videos, or audios created specifically for language learners by textbook publishers.","o":[["True","True"],["False","False"]],"a":"False"},{"n":101,"k":"tf","s":"When using a difficult authentic text with B1 students, a golden rule is to \"change the task, not the text\" (make the comprehension task simpler rather than rewriting the article).","o":[["True","True"],["False","False"]],"a":"True"},{"n":102,"k":"tf","s":"Localization involves replacing unfamiliar foreign textbook contexts with local, culturally familiar examples so students can focus on the language.","o":[["True","True"],["False","False"]],"a":"True"},{"n":103,"k":"tf","s":"Presentation slides for language lessons should contain full, word-for-word paragraphs from the teacher's manual so students can read along.","o":[["True","True"],["False","False"]],"a":"False"},{"n":104,"k":"tf","s":"Realia refers to real-world physical objects (like menus, fruit, or maps) brought into the classroom to teach vocabulary.","o":[["True","True"],["False","False"]],"a":"True"},{"n":105,"k":"tf","s":"Educational technology should always be chosen based on how well it supports pedagogical goals, not simply because the app is new or trendy.","o":[["True","True"],["False","False"]],"a":"True"},{"n":106,"k":"tf","s":"In Task-Based Learning (TBL), the lesson centers around completing a meaningful real-world task rather than practicing an isolated grammar rule.","o":[["True","True"],["False","False"]],"a":"True"},{"n":107,"k":"tf","s":"In a TBL lesson, explicit grammar analysis (Language Focus) happens before students attempt the main communicative task.","o":[["True","True"],["False","False"]],"a":"False"},{"n":108,"k":"tf","s":"Classroom games must have a clear pedagogical purpose rather than acting merely as time-fillers.","o":[["True","True"],["False","False"]],"a":"True"},{"n":109,"k":"tf","s":"Differentiation means planning 30 completely different lessons for 30 different students in the same classroom.","o":[["True","True"],["False","False"]],"a":"False"},{"n":110,"k":"tf","s":"Fast-finisher tasks are pre-planned extension activities designed to keep advanced students productively engaged when they finish early.","o":[["True","True"],["False","False"]],"a":"True"},{"n":111,"k":"tf","s":"Providing sentence starters or word banks to weaker students while keeping the main task the same is an example of differentiating by support (scaffolding).","o":[["True","True"],["False","False"]],"a":"True"},{"n":112,"k":"tf","s":"Conducting a Needs Analysis is the essential first step before designing an English for Specific Purposes (ESP) course.","o":[["True","True"],["False","False"]],"a":"True"},{"n":113,"k":"tf","s":"An ESP teacher must be a certified industry expert (for example, a licensed medical doctor) in order to teach Medical English.","o":[["True","True"],["False","False"]],"a":"False"},{"n":114,"k":"tf","s":"Total Physical Response (TPR) is especially effective with Young Learners because it links spoken English commands directly to physical movement.","o":[["True","True"],["False","False"]],"a":"True"},{"n":115,"k":"tf","s":"Formative assessment is high-stakes testing administered at the very end of a semester to assign final grades.","o":[["True","True"],["False","False"]],"a":"False"},{"n":116,"k":"tf","s":"An exam has high \"validity\" when it accurately measures the exact skill it claims to measure.","o":[["True","True"],["False","False"]],"a":"True"},{"n":117,"k":"tf","s":"During a parent-teacher conference, teachers should avoid subjective insults (e.g., \"Your child is lazy\") and rely on objective, observable evidence.","o":[["True","True"],["False","False"]],"a":"True"},{"n":118,"k":"tf","s":"Global Englishes recognizes that mutual intelligibility in international communication is more important than mimicking a strict British or American accent.","o":[["True","True"],["False","False"]],"a":"True"},{"n":119,"k":"tf","s":"A reflective teacher blames the students' lack of intelligence whenever a lesson fails, rather than examining their own instructions or pacing.","o":[["True","True"],["False","False"]],"a":"False"},{"n":120,"k":"tf","s":"Intercultural Communicative Competence (ICC) combines language proficiency with cultural awareness so learners can communicate respectfully across cultures.","o":[["True","True"],["False","False"]],"a":"True"},{"n":121,"k":"match","s":"Graded Language","o":[["A.","Short questions used to verify that students understand the underlying meaning of a vocabulary word or grammar structure."],["B.","Prompting students with clues, visuals, or questions to draw information out of them rather than lecturing."],["C.","Modifying the speed, vocabulary, and sentence complexity of teacher speech to match the learners' proficiency level."],["D.","Quick questions asked after giving directions to check if students understand the operational mechanics of a task."],["E.","The total amount of time the instructor spends speaking during a lesson."]],"a":"C."},{"n":122,"k":"match","s":"ICQs","o":[["A.","Short questions used to verify that students understand the underlying meaning of a vocabulary word or grammar structure."],["B.","Prompting students with clues, visuals, or questions to draw information out of them rather than lecturing."],["C.","Modifying the speed, vocabulary, and sentence complexity of teacher speech to match the learners' proficiency level."],["D.","Quick questions asked after giving directions to check if students understand the operational mechanics of a task."],["E.","The total amount of time the instructor spends speaking during a lesson."]],"a":"D."},{"n":123,"k":"match","s":"CCQs","o":[["A.","Short questions used to verify that students understand the underlying meaning of a vocabulary word or grammar structure."],["B.","Prompting students with clues, visuals, or questions to draw information out of them rather than lecturing."],["C.","Modifying the speed, vocabulary, and sentence complexity of teacher speech to match the learners' proficiency level."],["D.","Quick questions asked after giving directions to check if students understand the operational mechanics of a task."],["E.","The total amount of time the instructor spends speaking during a lesson."]],"a":"A."},{"n":124,"k":"match","s":"TTT","o":[["A.","Short questions used to verify that students understand the underlying meaning of a vocabulary word or grammar structure."],["B.","Prompting students with clues, visuals, or questions to draw information out of them rather than lecturing."],["C.","Modifying the speed, vocabulary, and sentence complexity of teacher speech to match the learners' proficiency level."],["D.","Quick questions asked after giving directions to check if students understand the operational mechanics of a task."],["E.","The total amount of time the instructor spends speaking during a lesson."]],"a":"E."},{"n":125,"k":"match","s":"Eliciting","o":[["A.","Short questions used to verify that students understand the underlying meaning of a vocabulary word or grammar structure."],["B.","Prompting students with clues, visuals, or questions to draw information out of them rather than lecturing."],["C.","Modifying the speed, vocabulary, and sentence complexity of teacher speech to match the learners' proficiency level."],["D.","Quick questions asked after giving directions to check if students understand the operational mechanics of a task."],["E.","The total amount of time the instructor spends speaking during a lesson."]],"a":"B."},{"n":126,"k":"match","s":"Inductive Approach","o":[["A.","A speaking activity where Partner A holds facts that Partner B lacks, creating a genuine need to communicate."],["B.","A communication strategy where a speaker describes a concept using alternative words when they forget the exact vocabulary item."],["C.","Teaching grammar by presenting examples in context first so learners discover the rule themselves."],["D.","Silently noting errors during a fluency task and reviewing them anonymously with the whole class afterward."],["E.","The three core pillars required when teaching new vocabulary: Form, Meaning, and Pronunciation."]],"a":"C."},{"n":127,"k":"match","s":"FMP","o":[["A.","A speaking activity where Partner A holds facts that Partner B lacks, creating a genuine need to communicate."],["B.","A communication strategy where a speaker describes a concept using alternative words when they forget the exact vocabulary item."],["C.","Teaching grammar by presenting examples in context first so learners discover the rule themselves."],["D.","Silently noting errors during a fluency task and reviewing them anonymously with the whole class afterward."],["E.","The three core pillars required when teaching new vocabulary: Form, Meaning, and Pronunciation."]],"a":"E."},{"n":128,"k":"match","s":"DEC","o":[["A.","A speaking activity where Partner A holds facts that Partner B lacks, creating a genuine need to communicate."],["B.","A communication strategy where a speaker describes a concept using alternative words when they forget the exact vocabulary item."],["C.","Teaching grammar by presenting examples in context first so learners discover the rule themselves."],["D.","Silently noting errors during a fluency task and reviewing them anonymously with the whole class afterward."],["E.","The three core pillars required when teaching new vocabulary: Form, Meaning, and Pronunciation."]],"a":"D."},{"n":129,"k":"match","s":"Information Gap","o":[["A.","A speaking activity where Partner A holds facts that Partner B lacks, creating a genuine need to communicate."],["B.","A communication strategy where a speaker describes a concept using alternative words when they forget the exact vocabulary item."],["C.","Teaching grammar by presenting examples in context first so learners discover the rule themselves."],["D.","Silently noting errors during a fluency task and reviewing them anonymously with the whole class afterward."],["E.","The three core pillars required when teaching new vocabulary: Form, Meaning, and Pronunciation."]],"a":"A."},{"n":130,"k":"match","s":"Circumlocution","o":[["A.","A speaking activity where Partner A holds facts that Partner B lacks, creating a genuine need to communicate."],["B.","A communication strategy where a speaker describes a concept using alternative words when they forget the exact vocabulary item."],["C.","Teaching grammar by presenting examples in context first so learners discover the rule themselves."],["D.","Silently noting errors during a fluency task and reviewing them anonymously with the whole class afterward."],["E.","The three core pillars required when teaching new vocabulary: Form, Meaning, and Pronunciation."]],"a":"B."},{"n":131,"k":"match","s":"Skimming","o":[["A.","Glancing rapidly through a text to locate a specific piece of data, such as a date, name, or price."],["B.","A system of standardized symbols (e.g., Gr, Sp, WO) used to guide students to self-correct written errors."],["C.","Temporary instructional supports (like writing frames or word banks) that help learners complete difficult tasks."],["D.","A learner's pre-existing background knowledge and life experiences regarding a lesson topic."],["E.","Reading a text quickly to capture its general main idea or global gist."]],"a":"E."},{"n":132,"k":"match","s":"Scanning","o":[["A.","Glancing rapidly through a text to locate a specific piece of data, such as a date, name, or price."],["B.","A system of standardized symbols (e.g., Gr, Sp, WO) used to guide students to self-correct written errors."],["C.","Temporary instructional supports (like writing frames or word banks) that help learners complete difficult tasks."],["D.","A learner's pre-existing background knowledge and life experiences regarding a lesson topic."],["E.","Reading a text quickly to capture its general main idea or global gist."]],"a":"A."},{"n":133,"k":"match","s":"Schema","o":[["A.","Glancing rapidly through a text to locate a specific piece of data, such as a date, name, or price."],["B.","A system of standardized symbols (e.g., Gr, Sp, WO) used to guide students to self-correct written errors."],["C.","Temporary instructional supports (like writing frames or word banks) that help learners complete difficult tasks."],["D.","A learner's pre-existing background knowledge and life experiences regarding a lesson topic."],["E.","Reading a text quickly to capture its general main idea or global gist."]],"a":"D."},{"n":134,"k":"match","s":"Scaffolding","o":[["A.","Glancing rapidly through a text to locate a specific piece of data, such as a date, name, or price."],["B.","A system of standardized symbols (e.g., Gr, Sp, WO) used to guide students to self-correct written errors."],["C.","Temporary instructional supports (like writing frames or word banks) that help learners complete difficult tasks."],["D.","A learner's pre-existing background knowledge and life experiences regarding a lesson topic."],["E.","Reading a text quickly to capture its general main idea or global gist."]],"a":"C."},{"n":135,"k":"match","s":"Correction Code","o":[["A.","Glancing rapidly through a text to locate a specific piece of data, such as a date, name, or price."],["B.","A system of standardized symbols (e.g., Gr, Sp, WO) used to guide students to self-correct written errors."],["C.","Temporary instructional supports (like writing frames or word banks) that help learners complete difficult tasks."],["D.","A learner's pre-existing background knowledge and life experiences regarding a lesson topic."],["E.","Reading a text quickly to capture its general main idea or global gist."]],"a":"B."},{"n":136,"k":"match","s":"PPP Model","o":[["A.","Real-world physical objects (such as menus, tickets, or fruit) brought into class as visual teaching aids."],["B.","Integrating game elements (points, timers, leaderboards) into learning tasks to boost motivation."],["C.","A three-stage lesson structure moving from Presentation to Controlled Practice to Free Production."],["D.","Replacing unfamiliar foreign textbook settings with local, culturally familiar contexts."],["E.","Real-world texts, videos, or audios created for native speakers rather than language students."]],"a":"C."},{"n":137,"k":"match","s":"Authentic Materials","o":[["A.","Real-world physical objects (such as menus, tickets, or fruit) brought into class as visual teaching aids."],["B.","Integrating game elements (points, timers, leaderboards) into learning tasks to boost motivation."],["C.","A three-stage lesson structure moving from Presentation to Controlled Practice to Free Production."],["D.","Replacing unfamiliar foreign textbook settings with local, culturally familiar contexts."],["E.","Real-world texts, videos, or audios created for native speakers rather than language students."]],"a":"E."},{"n":138,"k":"match","s":"Localization","o":[["A.","Real-world physical objects (such as menus, tickets, or fruit) brought into class as visual teaching aids."],["B.","Integrating game elements (points, timers, leaderboards) into learning tasks to boost motivation."],["C.","A three-stage lesson structure moving from Presentation to Controlled Practice to Free Production."],["D.","Replacing unfamiliar foreign textbook settings with local, culturally familiar contexts."],["E.","Real-world texts, videos, or audios created for native speakers rather than language students."]],"a":"D."},{"n":139,"k":"match","s":"Realia","o":[["A.","Real-world physical objects (such as menus, tickets, or fruit) brought into class as visual teaching aids."],["B.","Integrating game elements (points, timers, leaderboards) into learning tasks to boost motivation."],["C.","A three-stage lesson structure moving from Presentation to Controlled Practice to Free Production."],["D.","Replacing unfamiliar foreign textbook settings with local, culturally familiar contexts."],["E.","Real-world texts, videos, or audios created for native speakers rather than language students."]],"a":"A."},{"n":140,"k":"match","s":"Gamification","o":[["A.","Real-world physical objects (such as menus, tickets, or fruit) brought into class as visual teaching aids."],["B.","Integrating game elements (points, timers, leaderboards) into learning tasks to boost motivation."],["C.","A three-stage lesson structure moving from Presentation to Controlled Practice to Free Production."],["D.","Replacing unfamiliar foreign textbook settings with local, culturally familiar contexts."],["E.","Real-world texts, videos, or audios created for native speakers rather than language students."]],"a":"B."},{"n":141,"k":"match","s":"TBL","o":[["A.","A diagnostic process used to identify the specific workplace language tasks and vocabulary a group of learners requires."],["B.","Tailoring English instruction to a specific profession or academic discipline (e.g., Aviation or Medical English)."],["C.","A method especially suited for young learners that connects spoken English commands directly to physical movement."],["D.","Adapting lesson input, support, or output expectations to suit varying proficiency levels in the same classroom."],["E.","An approach where lessons center around completing a meaningful, real-world task rather than an isolated grammar rule."]],"a":"E."},{"n":142,"k":"match","s":"Differentiation","o":[["A.","A diagnostic process used to identify the specific workplace language tasks and vocabulary a group of learners requires."],["B.","Tailoring English instruction to a specific profession or academic discipline (e.g., Aviation or Medical English)."],["C.","A method especially suited for young learners that connects spoken English commands directly to physical movement."],["D.","Adapting lesson input, support, or output expectations to suit varying proficiency levels in the same classroom."],["E.","An approach where lessons center around completing a meaningful, real-world task rather than an isolated grammar rule."]],"a":"D."},{"n":143,"k":"match","s":"ESP","o":[["A.","A diagnostic process used to identify the specific workplace language tasks and vocabulary a group of learners requires."],["B.","Tailoring English instruction to a specific profession or academic discipline (e.g., Aviation or Medical English)."],["C.","A method especially suited for young learners that connects spoken English commands directly to physical movement."],["D.","Adapting lesson input, support, or output expectations to suit varying proficiency levels in the same classroom."],["E.","An approach where lessons center around completing a meaningful, real-world task rather than an isolated grammar rule."]],"a":"B."},{"n":144,"k":"match","s":"Needs Analysis","o":[["A.","A diagnostic process used to identify the specific workplace language tasks and vocabulary a group of learners requires."],["B.","Tailoring English instruction to a specific profession or academic discipline (e.g., Aviation or Medical English)."],["C.","A method especially suited for young learners that connects spoken English commands directly to physical movement."],["D.","Adapting lesson input, support, or output expectations to suit varying proficiency levels in the same classroom."],["E.","An approach where lessons center around completing a meaningful, real-world task rather than an isolated grammar rule."]],"a":"A."},{"n":145,"k":"match","s":"TPR","o":[["A.","A diagnostic process used to identify the specific workplace language tasks and vocabulary a group of learners requires."],["B.","Tailoring English instruction to a specific profession or academic discipline (e.g., Aviation or Medical English)."],["C.","A method especially suited for young learners that connects spoken English commands directly to physical movement."],["D.","Adapting lesson input, support, or output expectations to suit varying proficiency levels in the same classroom."],["E.","An approach where lessons center around completing a meaningful, real-world task rather than an isolated grammar rule."]],"a":"C."},{"n":146,"k":"match","s":"Formative Assessment","o":[["A.","A scoring guide with explicit criteria descriptors used to make grading objective and transparent."],["B.","Ongoing, low-stakes checks for understanding used during learning to guide immediate teaching adjustments."],["C.","A continuous cycle where educators critically analyze their own lessons to diagnose flaws and improve future delivery."],["D.","High-stakes testing administered at the end of a term to measure cumulative achievement."],["E.","The extent to which a test accurately measures the exact skill it claims to assess."]],"a":"B."},{"n":147,"k":"match","s":"Summative Assessment","o":[["A.","A scoring guide with explicit criteria descriptors used to make grading objective and transparent."],["B.","Ongoing, low-stakes checks for understanding used during learning to guide immediate teaching adjustments."],["C.","A continuous cycle where educators critically analyze their own lessons to diagnose flaws and improve future delivery."],["D.","High-stakes testing administered at the end of a term to measure cumulative achievement."],["E.","The extent to which a test accurately measures the exact skill it claims to assess."]],"a":"D."},{"n":148,"k":"match","s":"Validity","o":[["A.","A scoring guide with explicit criteria descriptors used to make grading objective and transparent."],["B.","Ongoing, low-stakes checks for understanding used during learning to guide immediate teaching adjustments."],["C.","A continuous cycle where educators critically analyze their own lessons to diagnose flaws and improve future delivery."],["D.","High-stakes testing administered at the end of a term to measure cumulative achievement."],["E.","The extent to which a test accurately measures the exact skill it claims to assess."]],"a":"E."},{"n":149,"k":"match","s":"Rubric","o":[["A.","A scoring guide with explicit criteria descriptors used to make grading objective and transparent."],["B.","Ongoing, low-stakes checks for understanding used during learning to guide immediate teaching adjustments."],["C.","A continuous cycle where educators critically analyze their own lessons to diagnose flaws and improve future delivery."],["D.","High-stakes testing administered at the end of a term to measure cumulative achievement."],["E.","The extent to which a test accurately measures the exact skill it claims to assess."]],"a":"A."},{"n":150,"k":"match","s":"Reflective Teaching","o":[["A.","A scoring guide with explicit criteria descriptors used to make grading objective and transparent."],["B.","Ongoing, low-stakes checks for understanding used during learning to guide immediate teaching adjustments."],["C.","A continuous cycle where educators critically analyze their own lessons to diagnose flaws and improve future delivery."],["D.","High-stakes testing administered at the end of a term to measure cumulative achievement."],["E.","The extent to which a test accurately measures the exact skill it claims to assess."]],"a":"C."}],"weeks":{"1":"Week 1: Signposting & Giving Instructions","2":"Week 2: Positive Reinforcement & Classroom Management","3":"Week 3: Eliciting & Concept Checking Questions (CCQs)","4":"Week 4: Teaching Vocabulary & Grammar in Context","5":"Week 5: Developing Speaking Skills & Correcting Spoken Errors","6":"Week 6: Approaches to Teaching Listening & Reading","7":"Week 7: Scaffolding Writing & Correcting Written Work","8":"Week 8: Warm-ups & The PPP Lesson Plan Model","9":"Week 9: Adapting Textbook & Authentic Materials","10":"Week 10: Visual Aids & Integrating Technology","11":"Week 11: Teaching Through Games & Task-Based Learning (TBL)","12":"Week 12: Mixed-Ability Classes & Differentiating Tasks","13":"Week 13: Young Learners (TEYL) & Specific Purposes (ESP)","14":"Week 14: Assessment & Parent-Teacher Conferences","15":"Week 15: Intercultural Competence & Reflective Teaching"},"sets":{"1":"Set 1: Classroom Discourse & Checking (Weeks 1–3)","2":"Set 2: Core Skills & Error Management (Weeks 4–5)","3":"Set 3: Receptive & Productive Skills (Weeks 6–7)","4":"Set 4: Lesson Design & Materials (Weeks 8–10)","5":"Set 5: TBL, Differentiation & Specialized Contexts (Weeks 11–13)","6":"Set 6: Assessment & Professional Growth (Weeks 14–15)"},"parts":{"1":{"name":"Part 1 · Multiple choice","instructions":"Instructions: Choose the single best answer (A, B, C, or D)."},"2":{"name":"Part 2 · True / False","instructions":"Instructions: Read each statement carefully and determine whether it is True or False."},"3":{"name":"Part 3 · Matching definitions","instructions":"Instructions: Match each ELT term with its correct definition. Each definition is used only once per set."}}};
+var QS = DATA.questions, BYN = {};
+QS.forEach(function(q){ BYN[q.n] = q; });
+var STORE = 'poe-quiz-v1';
+var S = { order: [], pos: 0, ans: {}, label: '' };
+var $ = function(id){ return document.getElementById(id); };
+
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function partOf(n){ return n <= 75 ? 1 : (n <= 120 ? 2 : 3); }
+function context(q){
+  var n = q.n, p = partOf(n);
+  if (p === 1) return 'Part 1 · ' + DATA.weeks[Math.ceil(n / 5)];
+  if (p === 2) return 'Part 2 · Week ' + (Math.floor((n - 76) / 3) + 1) + ': True / False';
+  return 'Part 3 · ' + DATA.sets[Math.floor((n - 121) / 5) + 1];
+}
+function optText(q, label){
+  for (var i = 0; i < q.o.length; i++) if (q.o[i][0] === label) return q.o[i][1];
+  return '';
+}
+function fullOpt(q, label){
+  if (q.k === 'tf') return label;
+  return label + ' ' + optText(q, label);
+}
+
+function save(){ try { localStorage.setItem(STORE, JSON.stringify({ order: S.order, pos: S.pos, ans: S.ans, label: S.label })); } catch (e) {} }
+function clearSave(){ try { localStorage.removeItem(STORE); } catch (e) {} }
+function loadSave(){
+  try {
+    var o = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (!o || !Array.isArray(o.order) || !o.order.length) return null;
+    for (var i = 0; i < o.order.length; i++) if (!BYN[o.order[i]]) return null;
+    return o;
+  } catch (e) { return null; }
+}
+
+function show(id){
+  ['home', 'quiz', 'results'].forEach(function(s){ $(s).hidden = (s !== id); });
+  window.scrollTo(0, 0);
+}
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function begin(nums, label, doShuffle){
+  S.order = nums.slice();
+  if (doShuffle) shuffle(S.order);
+  S.pos = 0; S.ans = {}; S.label = label;
+  save(); show('quiz'); renderQuiz();
+}
+function stats(nums){
+  var c = 0, w = 0;
+  nums.forEach(function(n){
+    var a = S.ans[n];
+    if (a === undefined) return;
+    if (a === BYN[n].a) c++; else w++;
+  });
+  return { correct: c, wrong: w, answered: c + w, total: nums.length };
+}
+
+function renderQuiz(){
+  var n = S.order[S.pos], q = BYN[n], picked = S.ans[n];
+  var st = stats(S.order);
+  $('qcount').textContent = 'Question ' + (S.pos + 1) + ' of ' + S.order.length;
+  $('pg').textContent = '✓ ' + st.correct;
+  $('pb').textContent = '✕ ' + st.wrong;
+  var pct = Math.round(st.answered / st.total * 100);
+  $('fill').style.width = pct + '%';
+  $('track').setAttribute('aria-valuenow', String(pct));
+  $('qctx').textContent = context(q);
+  $('qinstr').textContent = DATA.parts[partOf(n)].instructions;
+  $('qnum').textContent = n + '.';
+  $('qstem').textContent = q.s;
+
+  var box = $('opts');
+  box.textContent = '';
+  box.className = 'opts' + (q.k === 'tf' ? ' tf' : '');
+  q.o.forEach(function(o){
+    var b = el('button', 'opt' + (q.k === 'tf' ? ' tfopt' : ''));
+    b.type = 'button';
+    b.dataset.label = o[0];
+    if (q.k === 'tf') {
+      b.appendChild(el('span', null, o[1]));
+    } else {
+      b.appendChild(el('span', 'badge', o[0]));
+      b.appendChild(el('span', null, o[1]));
+    }
+    if (picked !== undefined) {
+      b.disabled = true;
+      if (o[0] === q.a) { b.classList.add('good'); b.appendChild(el('span', 'mark', '✓')); }
+      else if (o[0] === picked) { b.classList.add('bad'); b.appendChild(el('span', 'mark', '✕')); }
+    } else {
+      b.addEventListener('click', function(){ choose(o[0]); });
+    }
+    box.appendChild(b);
+  });
+
+  var fb = $('fb');
+  fb.className = 'fb';
+  if (picked === undefined) fb.textContent = '';
+  else if (picked === q.a) { fb.textContent = 'Correct.'; fb.classList.add('g'); }
+  else { fb.textContent = 'Not quite. Correct answer: ' + q.a; fb.classList.add('b'); }
+
+  $('prev').disabled = S.pos === 0;
+  $('next').textContent = S.pos === S.order.length - 1 ? 'Finish' : 'Next';
+}
+
+function choose(label){
+  var n = S.order[S.pos];
+  if (S.ans[n] !== undefined) return;
+  S.ans[n] = label;
+  save();
+  renderQuiz();
+}
+function go(p){
+  S.pos = Math.max(0, Math.min(S.order.length - 1, p));
+  save(); renderQuiz(); window.scrollTo(0, 0);
+}
+function next(){
+  if (S.pos >= S.order.length - 1) showResults(); else go(S.pos + 1);
+}
+
+function showResults(){
+  closeSheet();
+  var st = stats(S.order);
+  var unanswered = st.total - st.answered;
+  $('res-label').textContent = S.label;
+  $('res-score').textContent = st.correct + ' / ' + st.total;
+  $('res-sub').textContent = Math.round(st.correct / st.total * 100) + '% correct' + (unanswered ? ' · ' + unanswered + ' not answered' : '');
+
+  var bars = $('res-bars');
+  bars.textContent = '';
+  [1, 2, 3].forEach(function(p){
+    var nums = S.order.filter(function(n){ return partOf(n) === p; });
+    if (!nums.length) return;
+    var s = stats(nums);
+    var row = el('div', 'bar-row');
+    var top = el('div', 'bar-top');
+    top.appendChild(el('span', null, DATA.parts[p].name));
+    top.appendChild(el('span', null, s.correct + ' / ' + s.total));
+    var bar = el('div', 'bar'); var i = el('i'); i.style.width = Math.round(s.correct / s.total * 100) + '%';
+    bar.appendChild(i); row.appendChild(top); row.appendChild(bar); bars.appendChild(row);
+  });
+
+  var missed = S.order.filter(function(n){ return S.ans[n] !== BYN[n].a; })
+    .sort(function(a, b){ return a - b; });
+  var list = $('missed');
+  list.textContent = '';
+  missed.forEach(function(n){
+    var q = BYN[n];
+    var d = el('details');
+    d.appendChild(el('summary', null, n + '. ' + q.s));
+    var yours = S.ans[n];
+    var a1 = el('p', 'ans');
+    a1.appendChild(el('b', null, 'Your answer'));
+    a1.appendChild(el('span', 'no', yours === undefined ? 'Not answered' : fullOpt(q, yours)));
+    var a2 = el('p', 'ans');
+    a2.appendChild(el('b', null, 'Correct answer'));
+    a2.appendChild(el('span', 'yes', fullOpt(q, q.a)));
+    d.appendChild(a1); d.appendChild(a2);
+    list.appendChild(d);
+  });
+  $('missed-title').hidden = missed.length === 0;
+  $('review').hidden = missed.length === 0;
+  $('review').textContent = 'Review missed (' + missed.length + ')';
+  $('review').onclick = function(){ begin(missed, 'Review of missed questions', false); };
+  show('results');
+  clearSave();
+}
+
+function openSheet(){
+  var g = $('grid');
+  g.textContent = '';
+  S.order.forEach(function(n, i){
+    var b = el('button', 'tile', String(n));
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Question ' + n);
+    var a = S.ans[n];
+    if (a !== undefined) b.classList.add(a === BYN[n].a ? 'g' : 'b');
+    if (i === S.pos) b.classList.add('cur');
+    b.addEventListener('click', function(){ closeSheet(); go(i); });
+    g.appendChild(b);
+  });
+  $('sheet').hidden = false;
+  var cur = g.querySelector('.cur'); if (cur) cur.scrollIntoView({ block: 'center' });
+}
+function closeSheet(){ $('sheet').hidden = true; }
+
+function initHome(){
+  var saved = loadSave();
+  if (saved) {
+    var done = saved.order.filter(function(n){ return saved.ans && saved.ans[n] !== undefined; }).length;
+    if (done > 0 && done < saved.order.length) {
+      $('resume').hidden = false;
+      $('resume-text').textContent = 'You answered ' + done + ' of ' + saved.order.length + ' in ' + (saved.label || 'your last quiz') + '.';
+      $('resume-btn').onclick = function(){
+        S.order = saved.order; S.ans = saved.ans || {}; S.label = saved.label || '';
+        S.pos = Math.min(Math.max(0, saved.pos | 0), S.order.length - 1);
+        show('quiz'); renderQuiz();
+      };
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.part'), function(b){
+    b.addEventListener('click', function(){
+      var from = +b.dataset.from, to = +b.dataset.to, nums = [];
+      for (var n = from; n <= to; n++) nums.push(n);
+      begin(nums, b.dataset.label, $('shuffle').checked);
+    });
+  });
+}
+
+$('prev').addEventListener('click', function(){ go(S.pos - 1); });
+$('next').addEventListener('click', next);
+$('open-sheet').addEventListener('click', openSheet);
+$('close-sheet').addEventListener('click', closeSheet);
+$('finish-early').addEventListener('click', showResults);
+$('sheet').addEventListener('click', function(e){ if (e.target === $('sheet')) closeSheet(); });
+$('again').addEventListener('click', function(){
+  var nums = S.order.slice().sort(function(a, b){ return a - b; });
+  begin(nums, S.label, $('shuffle').checked);
+});
+$('menu').addEventListener('click', function(){ initResumeReset(); show('home'); });
+function initResumeReset(){ $('resume').hidden = true; }
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') { closeSheet(); return; }
+  if ($('quiz').hidden || !$('sheet').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') { next(); return; }
+  if (e.key === 'ArrowLeft') { go(S.pos - 1); return; }
+  var q = BYN[S.order[S.pos]];
+  var k = e.key.toUpperCase();
+  var hit = null;
+  q.o.forEach(function(o){
+    if (q.k === 'tf' ? o[0].charAt(0) === k : o[0].charAt(0) === k && o[0].length === 2) hit = o[0];
+  });
+  if (hit) choose(hit);
+});
+
+initHome();
+})();
+</script>
+</body>
+</html>
